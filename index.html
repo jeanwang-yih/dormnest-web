@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DormNest｜陪你搬家的模組化循環家具平台 — 3D預覽・修復重組・預約看件</title>
+  <meta name="description" content="DormNest 以 300×300 mm 模數與免五金卡榫為核心，打造 <5 cm 扁平拆解、局部可修、A/B/C 透明分級的宿舍與租屋循環家具平台。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Noto+Sans+TC:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Sticky Top Navigation -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a href="#top" class="brand-link" aria-label="DormNest 首頁">
+        <!-- Exact DormNest Badge Logo recreated from brand PDF -->
+        <svg class="brand-logo-svg" viewBox="0 0 340 112" width="164" height="54" role="img" aria-label="DormNest Logo">
+          <defs>
+            <linearGradient id="dormLogoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#5B7EB1" />
+              <stop offset="55%" stop-color="#6B8EC0" />
+              <stop offset="100%" stop-color="#7F9FCA" />
+            </linearGradient>
+          </defs>
+          <rect x="2" y="2" width="336" height="108" rx="16" fill="url(#dormLogoGrad)" />
+          <!-- Minimalist Door Icon -->
+          <g fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="52" y="22" width="44" height="68" rx="1" />
+            <rect x="58" y="28" width="32" height="58" rx="0.5" />
+            <!-- Mortise / Grid Window (# symbol) -->
+            <line x1="69" y1="36" x2="69" y2="48" stroke-width="1.8" />
+            <line x1="78" y1="36" x2="78" y2="48" stroke-width="1.8" />
+            <line x1="66" y1="39.5" x2="81" y2="39.5" stroke-width="1.8" />
+            <line x1="66" y1="44.5" x2="81" y2="44.5" stroke-width="1.8" />
+            <!-- Rosette Door Knob -->
+            <circle cx="83" cy="60" r="2.8" fill="#FFFFFF" stroke="none" />
+            <circle cx="83" cy="60" r="4.5" stroke-width="1.1" stroke-dasharray="1.6 1.6" />
+          </g>
+          <!-- Vertical Divider -->
+          <line x1="112" y1="22" x2="112" y2="90" stroke="#FFFFFF" stroke-width="2" stroke-opacity="0.9" />
+          <!-- Brand Wordmark -->
+          <text x="128" y="61" fill="#FFFFFF" font-family="'Plus Jakarta Sans', 'Noto Sans TC', sans-serif" font-size="31" font-weight="600" letter-spacing="0.5">DormNest</text>
+          <text x="130" y="76" fill="#FFFFFF" fill-opacity="0.86" font-family="'Plus Jakarta Sans', sans-serif" font-size="6.4" font-weight="600" letter-spacing="1.65">MODULAR LIVING THAT MOVES WITH YOU</text>
+        </svg>
+      </a>
+
+      <nav class="main-nav" aria-label="主要導覽">
+        <a href="#story">理念與分級</a>
+        <a href="#preview-3d">3D 家具預覽</a>
+        <a href="#reuse-lab">修復再利用組合</a>
+        <a href="#booking">預約看家具</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="#preview-3d" class="btn btn-ghost-sm">瀏覽可租家具</a>
+        <a href="#booking" class="btn btn-primary-sm" data-booking-preset="return">預約退租回收</a>
+      </div>
+
+      <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="開啟選單" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+
+    <!-- Mobile Drawer -->
+    <div class="mobile-drawer" id="mobileDrawer">
+      <a href="#story">理念與分級</a>
+      <a href="#preview-3d">3D 家具預覽</a>
+      <a href="#reuse-lab">修復再利用組合</a>
+      <a href="#booking">預約看家具資料填寫</a>
+      <a href="#booking" class="btn btn-primary" data-booking-preset="return">預約退租回收</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. HERO SECTION (Warm Sun Yellow Accent + Architectural Grid) -->
+    <section class="hero-section" id="story">
+      <div class="hero-bg-grid" aria-hidden="true"></div>
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="hero-eyebrow">
+            <span class="mono-badge">300×300 mm 模數</span>
+            <span class="mono-badge badge-blue">免五金楔形卡榫</span>
+            <span class="mono-badge badge-pink">&lt;5 cm 扁平拆解</span>
+          </div>
+          <h1 class="hero-title">
+            <span class="en-sub">Modular living that moves with you.</span>
+            陪你搬家的模組化生活
+          </h1>
+          <p class="hero-desc">
+            專為大學宿舍與高流動租屋聚落打造的循環家具平台。以 <strong>300×300 mm</strong> 標準模數與免五金卡榫為核心，把容易被淘汰的書桌、層架與收納模組，透過標準化拆裝、防潮處理與 <strong>A / B / C 分級檢修</strong>，串成一條安靜流動的循環線。
+          </p>
+
+          <div class="hero-cta-row">
+            <a href="#preview-3d" class="btn btn-dark">
+              <span>進入 3D 家具預覽</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </a>
+            <a href="#reuse-lab" class="btn btn-outline-dark">預覽修復與重組可能性</a>
+            <a href="#booking" class="btn btn-yellow-pill">預約看家具填寫</a>
+          </div>
+
+          <div class="hero-metrics">
+            <div class="metric-item">
+              <span class="metric-val">&lt; 5 cm</span>
+              <span class="metric-label">單件拆解厚度，電梯樓梯不卡關</span>
+            </div>
+            <div class="metric-item">
+              <span class="metric-val">0 顆螺絲</span>
+              <span class="metric-label">楔形榫接構造，重複拆裝不鬆脫</span>
+            </div>
+            <div class="metric-item">
+              <span class="metric-val">92%</span>
+              <span class="metric-label">局部可修，跨房間模組沿用率</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hero Brand Showcase Card -->
+        <div class="hero-visual-panel">
+          <div class="slide-inspired-card">
+            <div class="card-top-bar">
+              <span class="dot dot-yellow"></span>
+              <span class="dot dot-blue"></span>
+              <span class="dot dot-pink"></span>
+              <span class="card-code">DORMNEST · CIRCULAR SPEC</span>
+            </div>
+
+            <div class="hero-logo-stage">
+              <svg viewBox="0 0 340 112" class="hero-logo-big" role="img" aria-label="DormNest 品牌標誌">
+                <defs>
+                  <linearGradient id="dormLogoGradHero" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#5B7EB1" />
+                    <stop offset="60%" stop-color="#6B8EC0" />
+                    <stop offset="100%" stop-color="#7F9FCA" />
+                  </linearGradient>
+                </defs>
+                <rect x="0" y="0" width="340" height="112" rx="18" fill="url(#dormLogoGradHero)" />
+                <g fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="52" y="22" width="44" height="68" rx="1" />
+                  <rect x="58" y="28" width="32" height="58" rx="0.5" />
+                  <line x1="69" y1="36" x2="69" y2="48" stroke-width="1.8" />
+                  <line x1="78" y1="36" x2="78" y2="48" stroke-width="1.8" />
+                  <line x1="66" y1="39.5" x2="81" y2="39.5" stroke-width="1.8" />
+                  <line x1="66" y1="44.5" x2="81" y2="44.5" stroke-width="1.8" />
+                  <circle cx="83" cy="60" r="2.8" fill="#FFFFFF" stroke="none" />
+                  <circle cx="83" cy="60" r="4.5" stroke-width="1.1" stroke-dasharray="1.6 1.6" />
+                </g>
+                <line x1="112" y1="22" x2="112" y2="90" stroke="#FFFFFF" stroke-width="2" stroke-opacity="0.9" />
+                <text x="128" y="61" fill="#FFFFFF" font-family="'Plus Jakarta Sans', 'Noto Sans TC', sans-serif" font-size="31" font-weight="600" letter-spacing="0.5">DormNest</text>
+                <text x="130" y="76" fill="#FFFFFF" fill-opacity="0.86" font-family="'Plus Jakarta Sans', sans-serif" font-size="6.4" font-weight="600" letter-spacing="1.65">MODULAR LIVING THAT MOVES WITH YOU</text>
+              </svg>
+            </div>
+
+            <div class="hero-pillars-grid">
+              <div class="pillar-pill pill-white">
+                <div class="pillar-title">扁平好搬</div>
+                <p>&lt;5 cm 拆解厚度與無五金楔形接合，少掉螺絲孔鬆脫與電梯樓梯的卡關。</p>
+              </div>
+              <div class="pillar-pill pill-pink">
+                <div class="pillar-title">局部可修</div>
+                <p>桌面刮傷或單件耗損可抽換對應模組，不必為小問題整組退場。</p>
+              </div>
+              <div class="pillar-pill pill-blue">
+                <div class="pillar-title">透明分級</div>
+                <p>A 級清潔續用、B 級翻新再造、C 級材料拆解，讓二手與再生家具更安心。</p>
+              </div>
+              <div class="pillar-pill pill-yellow">
+                <div class="pillar-title">校園起點</div>
+                <p>優先串聯宿舍與租屋聚落集中收發，讓永續比買了就丟更省事。</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. INTERACTIVE 3D FURNITURE PREVIEW STUDIO -->
+    <section class="studio-section" id="preview-3d">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">INTERACTIVE 3D STUDIO · 挑一組，剛好住進你的空間</span>
+            <h2>3D 模組家具預覽與拆解模擬</h2>
+            <p class="section-subtitle">
+              拖曳旋轉 360° 檢視結構、滾輪縮放細節，切換「組裝完成 / 爆炸拆解 / &lt;5 cm 扁平打包」模式，實際確認免五金楔形卡榫與空間寬度適配性。
+            </p>
+          </div>
+          <div class="section-badge-box">
+            <span class="mono-tag">基準模數 300 × 300 mm</span>
+            <span class="mono-tag">即時 WebGL 預覽</span>
+          </div>
+        </div>
+
+        <div class="studio-layout">
+          <!-- Left: 3D Interactive Viewport -->
+          <div class="viewport-card">
+            <div class="viewport-toolbar">
+              <div class="view-mode-tabs" role="tablist" aria-label="3D 檢視模式">
+                <button class="mode-btn active" data-view-mode="assembled" role="tab" aria-selected="true">
+                  組裝完成
+                </button>
+                <button class="mode-btn" data-view-mode="exploded" role="tab" aria-selected="false">
+                  爆炸拆解（看卡榫）
+                </button>
+                <button class="mode-btn" data-view-mode="flatpack" role="tab" aria-selected="false">
+                  &lt;5 cm 扁平打包
+                </button>
+              </div>
+              <div class="viewport-utils">
+                <button class="util-btn" id="toggleAutoRotateBtn" title="自動旋轉">
+                  <span class="indicator-dot"></span> 自動旋轉
+                </button>
+                <button class="util-btn" id="resetCameraBtn" title="重設視角">重設視角</button>
+              </div>
+            </div>
+
+            <div class="canvas-wrapper" id="studioCanvasWrap">
+              <canvas id="studioCanvas" aria-label="DormNest 3D 家具預覽視窗"></canvas>
+              <!-- Floating HUD Overlays -->
+              <div class="hud-top-left">
+                <span class="hud-chip" id="hudPresetName">經典宿舍書桌組</span>
+                <span class="hud-chip hud-chip-mono" id="hudDimensions">1200 × 600 × 750 mm</span>
+              </div>
+              <div class="hud-bottom-left" id="hudJoineryHint">
+                <span>🖱️ 左鍵拖曳旋轉 · 滾輪縮放 · 右鍵平移</span>
+              </div>
+              <div class="hud-bottom-right" id="hudFlatpackBadge" hidden>
+                <span class="flatpack-callout">✔ 單件厚度 &lt; 4.6 cm · 可入標準電梯與後車廂</span>
+              </div>
+            </div>
+
+            <!-- Quick Inspection Bar -->
+            <div class="inspection-strip">
+              <label class="toggle-chip">
+                <input type="checkbox" id="toggleGridFloor" checked />
+                <span>顯示 300×300 mm 地面格線</span>
+              </label>
+              <label class="toggle-chip">
+                <input type="checkbox" id="toggleWedgeHighlight" />
+                <span>高亮免五金楔形卡榫</span>
+              </label>
+              <label class="toggle-chip">
+                <input type="checkbox" id="toggleSideShelf" />
+                <span>+ 側邊 300mm 三層收納柱</span>
+              </label>
+              <label class="toggle-chip">
+                <input type="checkbox" id="toggleStorageBox" checked />
+                <span>+ 桌下抽拉收納箱</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Right: Configuration & Specs Sidebar -->
+          <aside class="studio-controls">
+            <div class="control-block">
+              <h3>1. 選擇家具模組組合</h3>
+              <div class="preset-list" id="presetList">
+                <button class="preset-card active" data-preset="desk-classic">
+                  <div class="preset-head">
+                    <strong>經典宿舍書桌組</strong>
+                    <span class="price-pill">NT$ 390/月</span>
+                  </div>
+                  <div class="preset-meta">1200 × 600 × 750 mm · 4×2 模數 · 含書架邊格</div>
+                </button>
+
+                <button class="preset-card" data-preset="desk-lshape">
+                  <div class="preset-head">
+                    <strong>L 型雙向工作站</strong>
+                    <span class="price-pill">NT$ 560/月</span>
+                  </div>
+                  <div class="preset-meta">1200 × 900 × 750 mm · 轉角延伸 · 筆電＋繪圖雙區</div>
+                </button>
+
+                <button class="preset-card" data-preset="shelf-tower">
+                  <div class="preset-head">
+                    <strong>垂直四層宿舍收納架</strong>
+                    <span class="price-pill">NT$ 290/月</span>
+                  </div>
+                  <div class="preset-meta">600 × 300 × 1200 mm · 2×1×4 模數 · 窄縫救星</div>
+                </button>
+
+                <button class="preset-card" data-preset="coffee-duo">
+                  <div class="preset-head">
+                    <strong>共享客廳雙拼茶几組</strong>
+                    <span class="price-pill">NT$ 320/月</span>
+                  </div>
+                  <div class="preset-meta">900 × 600 × 450 mm · 雙箱體收納 · 合租客廳</div>
+                </button>
+              </div>
+            </div>
+
+            <div class="control-block">
+              <h3>2. 再生分級與面材塗裝</h3>
+              <div class="finish-grid" id="finishGrid">
+                <button class="finish-swatch active" data-finish="grade-a-birch">
+                  <span class="swatch-dot" style="background:#DFC39B;"></span>
+                  <span>
+                    <strong>A 級｜樺木原色</strong>
+                    <small>清潔檢修續用 · 防潮蠟層</small>
+                  </span>
+                </button>
+                <button class="finish-swatch" data-finish="grade-b-yellow">
+                  <span class="swatch-dot" style="background:#F7CF46;"></span>
+                  <span>
+                    <strong>B 級｜暖陽黃翻新</strong>
+                    <small>局部刮痕打磨重塗 · 享 85 折</small>
+                  </span>
+                </button>
+                <button class="finish-swatch" data-finish="grade-b-blue">
+                  <span class="swatch-dot" style="background:#6284B5;"></span>
+                  <span>
+                    <strong>B 級｜靜謐藍耐磨</strong>
+                    <small>桌面再生貼皮 · 享 85 折</small>
+                  </span>
+                </button>
+                <button class="finish-swatch" data-finish="grade-b-pink">
+                  <span class="swatch-dot" style="background:#F78EC0;"></span>
+                  <span>
+                    <strong>B 級｜珊瑚粉再生</strong>
+                    <small>限量校園循環色 · 享 85 折</small>
+                  </span>
+                </button>
+              </div>
+            </div>
+
+            <div class="control-block spec-summary-card">
+              <h3>3. 模組規格與租期試算</h3>
+              <dl class="spec-dl">
+                <div>
+                  <dt>總體尺寸</dt>
+                  <dd id="specDimText">1200 × 600 × 750 mm</dd>
+                </div>
+                <div>
+                  <dt>300mm 模組數</dt>
+                  <dd id="specModuleCount">14 件標準模組 / 16 顆卡榫</dd>
+                </div>
+                <div>
+                  <dt>扁平打包體積</dt>
+                  <dd id="specFlatPack">120 × 60 × 18 cm（單片 &lt;4.6 cm）</dd>
+                </div>
+                <div>
+                  <dt>預估月租 / 學期租</dt>
+                  <dd id="specPrice" class="price-highlight">NT$ 390 / 月（4個月學期 NT$ 1,400）</dd>
+                </div>
+              </dl>
+              <button class="btn btn-dark btn-full" id="sendStudioToBookingBtn">
+                帶入此 3D 配置去預約看家具 →
+              </button>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. FURNITURE REPAIR & REUSE COMBINATION PREVIEWER -->
+    <section class="reuse-section" id="reuse-lab">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker kicker-pink">REPAIR &amp; REUSE LAB · 交出不再合用的模組，讓下一位室友接手</span>
+            <h2>家具修復再利用與重組可能性預覽</h2>
+            <p class="section-subtitle">
+              傳統線性家具一旦刮傷或換房尺寸不合，只能整組報廢。在這裡實際測試 DormNest 的<strong>「局部抽換修復」</strong>與<strong>「同一套板材跨房間重組」</strong>，看 3D 模型與零件沿用率如何即時變化。
+            </p>
+          </div>
+          <div class="lab-mode-switch" role="tablist" aria-label="修復與重組模擬切換">
+            <button class="lab-tab active" data-lab-tab="repair" role="tab" aria-selected="true">
+              🔧 局部可修與分級替換模擬
+            </button>
+            <button class="lab-tab" data-lab-tab="reuse" role="tab" aria-selected="false">
+              ♻️ 跨生命週期重組可能性
+            </button>
+            <button class="lab-tab" data-lab-tab="combinator" role="tab" aria-selected="false">
+              🧩 300×300 自訂重組拼貼
+            </button>
+          </div>
+        </div>
+
+        <div class="lab-grid">
+          <!-- Left: Dedicated Live 3D Lab Viewport -->
+          <div class="lab-viewport-card">
+            <div class="lab-canvas-header">
+              <div>
+                <span class="lab-badge" id="labBadgeText">局部可修模擬</span>
+                <h3 id="labSceneTitle">標準 1200×600 書桌｜單件抽換檢測</h3>
+              </div>
+              <button class="util-btn" id="labResetCamBtn">重設 3D 視角</button>
+            </div>
+            <div class="lab-canvas-wrap">
+              <canvas id="labCanvas" aria-label="家具修復與重組 3D 即時預覽"></canvas>
+              <div class="lab-legend" id="labLegend">
+                <span><i class="leg-dot leg-ok"></i> A級完好件</span>
+                <span><i class="leg-dot leg-dmg"></i> 受損待換件</span>
+                <span><i class="leg-dot leg-rep"></i> B級翻新替換件</span>
+              </div>
+            </div>
+
+            <!-- Circular Impact Stats Bar -->
+            <div class="impact-bar">
+              <div class="impact-stat">
+                <span class="impact-num" id="impactReuseRate">86%</span>
+                <span class="impact-lbl">原件保留／沿用率</span>
+              </div>
+              <div class="impact-stat">
+                <span class="impact-num" id="impactWasteSaved">14.8 kg</span>
+                <span class="impact-lbl">避免整組報廢減量</span>
+              </div>
+              <div class="impact-stat">
+                <span class="impact-num" id="impactCostCompare">省 78%</span>
+                <span class="impact-lbl">對比重新購買新家具</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Interactive Lab Panels -->
+          <div class="lab-panels">
+            <!-- PANEL A: Local Repair Simulator -->
+            <div class="lab-panel active" id="panel-repair">
+              <div class="panel-intro">
+                <h3>情境模擬：遇到局部損傷時，只抽換那一塊</h3>
+                <p>點擊常見宿舍／租屋損耗情境，或個別調整模組零件的處理分級，右側與 3D 模型將即時顯示替換部位與碳排／費用差異。</p>
+              </div>
+
+              <div class="scenario-buttons">
+                <button class="scenario-btn active" data-scenario="desk-scratch">
+                  <span class="sc-tag">常見情境 01</span>
+                  <strong>左半桌面深刮痕／咖啡漬</strong>
+                  <small>僅抽換 1 片 600×600 面板（其餘 84% 續用）</small>
+                </button>
+                <button class="scenario-btn" data-scenario="leg-moisture">
+                  <span class="sc-tag">常見情境 02</span>
+                  <strong>靠窗側板底緣受潮膨脹</strong>
+                  <small>右側立柱進 C 級拆解，換上 A 級防潮側板</small>
+                </button>
+                <button class="scenario-btn" data-scenario="wedge-wear">
+                  <span class="sc-tag">常見情境 03</span>
+                  <strong>搬家 4 次後卡榫微鬆動</strong>
+                  <small>免費補發 4 顆樺木楔形卡榫，零板材報廢</small>
+                </button>
+                <button class="scenario-btn" data-scenario="all-ok">
+                  <span class="sc-tag">基準狀態</span>
+                  <strong>全部件 A 級完好續用</strong>
+                  <small>清潔消毒＋防潮蠟養護後直接交付下一位室友</small>
+                </button>
+              </div>
+
+              <div class="part-inspector">
+                <h4>零件狀態手動調整（點擊切換修復方案）</h4>
+                <div class="part-rows" id="repairPartRows">
+                  <!-- Populated by JS -->
+                </div>
+              </div>
+
+              <div class="comparison-box">
+                <div class="comp-col comp-bad">
+                  <span>傳統線性家具</span>
+                  <strong>整組報廢丟棄</strong>
+                  <small>約 18 kg 複合板材進焚化爐 · 重買支出 NT$ 3,200+</small>
+                </div>
+                <div class="comp-col comp-good">
+                  <span>DormNest 局部可修</span>
+                  <strong id="repairActionSummary">僅抽換 1 片 B 級翻新桌板</strong>
+                  <small id="repairCostSummary">零件更換費 NT$ 180 · 3 分鐘免工具卡榫快換</small>
+                </div>
+              </div>
+            </div>
+
+            <!-- PANEL B: Cross-Lifecycle Reuse Possibilities -->
+            <div class="lab-panel" id="panel-reuse">
+              <div class="panel-intro">
+                <h3>同一批 300×300 mm 零件，陪你走過四個房間</h3>
+                <p>從大一宿舍到實習套房，不需要買新家具。點擊下方人生階段，查看<strong>同一套零件庫存</strong>如何重新排列組合出完全不同的家具型態：</p>
+              </div>
+
+              <div class="timeline-stages" id="reuseStages">
+                <button class="stage-card active" data-stage="stage1">
+                  <div class="stage-num">STAGE 01</div>
+                  <div class="stage-body">
+                    <strong>大一宿舍｜1200×600 標準書桌組</strong>
+                    <p>完整 4×2 模數桌面 + 下方儲物空間，適合宿舍靠牆標準桌位。</p>
+                    <span class="stage-parts">零件使用：4 片桌板 · 4 支立柱 · 2 層板 · 1 收納箱</span>
+                  </div>
+                </button>
+
+                <button class="stage-card" data-stage="stage2">
+                  <div class="stage-num">STAGE 02</div>
+                  <div class="stage-body">
+                    <strong>大二雅房｜900 書桌 ＋ 300 獨立床頭邊櫃</strong>
+                    <p>房間變窄？把原桌板拆出 1 組 300mm 模組，變成床邊雙層櫃，新增 0 塊新板材！</p>
+                    <span class="stage-parts">零件沿用：100% 原批零件一拆為二</span>
+                  </div>
+                </button>
+
+                <button class="stage-card" data-stage="stage3">
+                  <div class="stage-num">STAGE 03</div>
+                  <div class="stage-body">
+                    <strong>大三合租客廳｜雙拼矮茶几 ＋ 垂直書報架</strong>
+                    <p>改為客廳公共區！桌腳改用短支撐配置成茶几，剩餘立柱直立組合成 4 層書架。</p>
+                    <span class="stage-parts">零件沿用：92% 原件重組 · 空間坪效翻倍</span>
+                  </div>
+                </button>
+
+                <button class="stage-card" data-stage="stage4">
+                  <div class="stage-num">STAGE 04</div>
+                  <div class="stage-body">
+                    <strong>畢業退租｜&lt;5 cm 扁平打包回歸循環站</strong>
+                    <p>3 分鐘拆解成平坦堆疊板材，由校園站點回收檢修，依 A/B/C 分級流向下一位學弟妹。</p>
+                    <span class="stage-parts">循環去向：75% A級續用 · 20% B級翻新 · 5% C級拆解</span>
+                  </div>
+                </button>
+              </div>
+            </div>
+
+            <!-- PANEL C: Custom 300x300 Grid Combinator -->
+            <div class="lab-panel" id="panel-combinator">
+              <div class="panel-intro">
+                <h3>300×300 mm 空間拼貼組合試算</h3>
+                <p>點選下方的 <strong>4 × 3 空間模數格（每格 300×300 mm）</strong>，自由決定要擺放桌面模組、加高層架或留白動線，3D 預覽會同步生成你的客製重組提案！</p>
+              </div>
+
+              <div class="combinator-controls">
+                <div class="room-width-slider">
+                  <label for="roomWidthRange">房間可用牆面寬度：<strong id="roomWidthVal">150 cm</strong></label>
+                  <input type="range" id="roomWidthRange" min="90" max="240" step="30" value="150" />
+                </div>
+
+                <div class="grid-matrix-wrap">
+                  <div class="grid-axis-label">靠牆寬度方向（每格 300 mm，共 1200 mm）→</div>
+                  <div class="module-matrix" id="moduleMatrix" role="grid" aria-label="300x300mm 模組配置格">
+                    <!-- 4 cols x 3 rows rendered by JS -->
+                  </div>
+                  <div class="matrix-legend">
+                    <span>點擊格子切換：<code>留白</code> → <code>桌面 (75cm)</code> → <code>高層架 (120cm)</code> → <code>矮凳/茶几 (45cm)</code></span>
+                  </div>
+                </div>
+
+                <div class="combinator-presets">
+                  <button class="chip-btn" data-combo-preset="l-desk">一鍵載入：L 型讀書角</button>
+                  <button class="chip-btn" data-combo-preset="narrow-dorm">一鍵載入：極窄 90cm 宿舍組</button>
+                  <button class="chip-btn" data-combo-preset="shared-island">一鍵載入：雙人共享長桌</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="lab-footer-cta">
+              <div class="lab-selected-note" id="labSelectedNote">
+                目前預覽：<strong>局部刮傷修復方案（僅換 1 片桌面，沿用率 86%）</strong>
+              </div>
+              <button class="btn btn-dark" id="sendLabToBookingBtn">
+                帶入此修復／重組方案去預約 →
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. TRANSPARENT A / B / C GRADING SYSTEM -->
+    <section class="grading-section" id="grading">
+      <div class="container">
+        <div class="section-header centered">
+          <span class="section-kicker kicker-blue">TRANSPARENT GRADING · 讓二手與再生家具更安心</span>
+          <h2>A / B / C 透明分級檢修標準</h2>
+          <p class="section-subtitle">每一件回到 DormNest 校園站的家具模組，都會經過濕度檢測、卡榫公差測試與表面清潔，公開標示等級。</p>
+        </div>
+
+        <div class="grading-cards">
+          <article class="grade-card grade-a">
+            <div class="grade-badge">GRADE A</div>
+            <h3>A 級｜清潔續用</h3>
+            <p class="grade-lead">結構零損傷、卡榫密合度 ≥ 95%、表面僅極微使用痕跡。</p>
+            <ul>
+              <li>高溫蒸氣清潔與天然防潮蜂蠟保養</li>
+              <li>免五金楔形槽公差雷射校驗</li>
+              <li>外觀近全新，租金為原標準月租方案</li>
+            </ul>
+            <div class="grade-foot">佔循環回收比例約 <strong>68%</strong></div>
+          </article>
+
+          <article class="grade-card grade-b">
+            <div class="grade-badge badge-yellow-dark">GRADE B</div>
+            <h3>B 級｜翻新再造</h3>
+            <p class="grade-lead">結構穩固，但表面有明顯刮痕、筆跡或邊角微磨損。</p>
+            <ul>
+              <li>砂磨機去除舊傷，重新塗裝環保耐磨色漆</li>
+              <li>提供暖陽黃、靜謐藍、珊瑚粉校園跳色款</li>
+              <li>享有 <strong>85 折循環優惠價</strong>，最受學生歡迎</li>
+            </ul>
+            <div class="grade-foot">佔循環回收比例約 <strong>25%</strong></div>
+          </article>
+
+          <article class="grade-card grade-c">
+            <div class="grade-badge badge-pink-dark">GRADE C</div>
+            <h3>C 級｜材料拆解</h3>
+            <p class="grade-lead">單件受潮變形或嚴重斷裂，不勉強整修交付。</p>
+            <ul>
+              <li>拆解無五金純木板材，裁切降階為小型層板或卡榫楔塊</li>
+              <li>無法加工之邊料集中回收再生，不混入一般垃圾</li>
+              <li>同組其餘完好零件繼續進入 A/B 級循環</li>
+            </ul>
+            <div class="grade-foot">佔循環回收比例約 <strong>7%</strong></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. BOOKING & CONSULTATION FORM SECTION (預約看家具資料填寫) -->
+    <section class="booking-section" id="booking">
+      <div class="container">
+        <div class="booking-layout">
+          <div class="booking-info-col">
+            <span class="section-kicker">BOOK A VIEWING · 校園站點與線上實看</span>
+            <h2>預約看家具與資料填寫</h2>
+            <p class="booking-lead">
+              想親自試插免五金楔形卡榫、比較 A/B 級實品木紋，或是需要我們協助規劃房間的 300×300 mm 模組配置？填寫下方資料，10 秒完成預約。
+            </p>
+
+            <div class="station-cards">
+              <div class="station-item">
+                <span class="st-dot"></span>
+                <div>
+                  <strong>台北公館循環站</strong>
+                  <small>台大／師大／台科大聚落 · 羅斯福路四段（週二至週日 11:00–20:00）</small>
+                </div>
+              </div>
+              <div class="station-item">
+                <span class="st-dot"></span>
+                <div>
+                  <strong>新竹清交校園站</strong>
+                  <small>光復路二段租屋圈 · 提供現場 3 分鐘扁平拆解體驗</small>
+                </div>
+              </div>
+              <div class="station-item">
+                <span class="st-dot"></span>
+                <div>
+                  <strong>台中逢甲／台南成大站</strong>
+                  <small>校園集中收發據點 · 支援學期前後免運批次配送</small>
+                </div>
+              </div>
+            </div>
+
+            <!-- Saved Bookings History -->
+            <div class="saved-bookings-box" id="savedBookingsBox">
+              <div class="saved-head">
+                <h4>我的預約紀錄</h4>
+                <button type="button" class="text-link-btn" id="clearBookingsBtn" hidden>清除紀錄</button>
+              </div>
+              <div id="savedBookingsList" class="saved-list">
+                <p class="empty-saved">尚無預約紀錄，填寫右側表單即可產生預約憑證。</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="booking-form-col">
+            <form class="booking-form-card" id="bookingForm" novalidate>
+              <!-- Service Type Pills -->
+              <div class="form-group">
+                <label class="form-label">預約項目 *</label>
+                <div class="radio-pills" id="serviceTypePills">
+                  <label class="radio-pill active">
+                    <input type="radio" name="serviceType" value="預約現場看家具（實測卡榫拆裝）" checked />
+                    <span>現場看家具實品</span>
+                  </label>
+                  <label class="radio-pill">
+                    <input type="radio" name="serviceType" value="線上視訊看屋況與配置諮詢" />
+                    <span>線上視訊看件</span>
+                  </label>
+                  <label class="radio-pill">
+                    <input type="radio" name="serviceType" value="預約退租回收 / 局部模組換修" />
+                    <span>預約退租回收／換修</span>
+                  </label>
+                </div>
+              </div>
+
+              <!-- Synced 3D / Lab Configuration Preview Banner -->
+              <div class="synced-config-box">
+                <div class="synced-top">
+                  <span class="synced-label">已帶入的預覽配置（可自由修改）</span>
+                  <button type="button" class="text-link-btn" id="syncLatestBtn">重新同步上方 3D 選擇</button>
+                </div>
+                <input type="text" id="selectedConfigInput" name="selectedConfig" class="form-input mono-input"
+                  value="經典宿舍書桌組 (1200×600×750 mm) · A 級樺木原色 · 含桌下收納箱" />
+              </div>
+
+              <div class="form-row-2">
+                <div class="form-group">
+                  <label class="form-label" for="visitorName">姓名 / 稱呼 *</label>
+                  <input type="text" id="visitorName" name="visitorName" class="form-input" placeholder="例：陳同學 / 林小姐" required />
+                  <span class="field-error" id="err-visitorName"></span>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="visitorContact">手機號碼或 LINE ID *</label>
+                  <input type="text" id="visitorContact" name="visitorContact" class="form-input" placeholder="例：0912-345-678 或 @dorm_lin" required />
+                  <span class="field-error" id="err-visitorContact"></span>
+                </div>
+              </div>
+
+              <div class="form-row-2">
+                <div class="form-group">
+                  <label class="form-label" for="visitorEmail">電子信箱 Email *</label>
+                  <input type="email" id="visitorEmail" name="visitorEmail" class="form-input" placeholder="name@university.edu.tw" required />
+                  <span class="field-error" id="err-visitorEmail"></span>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="campusStation">看家具據點 / 地區 *</label>
+                  <select id="campusStation" name="campusStation" class="form-input" required>
+                    <option value="台北公館站（台大／師大／台科大）">台北公館站（台大／師大／台科大）</option>
+                    <option value="新竹清交站（清大／陽明交大）">新竹清交站（清大／陽明交大）</option>
+                    <option value="台中逢甲站（逢甲／東海租屋圈）">台中逢甲站（逢甲／東海租屋圈）</option>
+                    <option value="台南成大站（成大校園生活圈）">台南成大站（成大校園生活圈）</option>
+                    <option value="線上視訊導覽（Google Meet / LINE）">線上視訊導覽（Google Meet / LINE）</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-row-2">
+                <div class="form-group">
+                  <label class="form-label" for="visitDate">希望預約日期 *</label>
+                  <input type="date" id="visitDate" name="visitDate" class="form-input" required />
+                  <span class="field-error" id="err-visitDate"></span>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="visitSlot">預約時段 *</label>
+                  <select id="visitSlot" name="visitSlot" class="form-input" required>
+                    <option value="11:00–12:00（早場）">11:00–12:00（早場）</option>
+                    <option value="14:00–15:00（午後）" selected>14:00–15:00（午後）</option>
+                    <option value="16:30–17:30（傍晚）">16:30–17:30（傍晚）</option>
+                    <option value="19:00–20:00（下課夜間看件）">19:00–20:00（下課夜間看件）</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-row-3">
+                <div class="form-group">
+                  <label class="form-label" for="gradePref">偏好家具分級</label>
+                  <select id="gradePref" name="gradePref" class="form-input">
+                    <option value="A 級清潔續用＋B 級翻新都想看">A 級＋B 級都想現場比較</option>
+                    <option value="僅看 A 級清潔續用（近全新）">僅看 A 級清潔續用</option>
+                    <option value="優先看 B 級翻新跳色（85 折）">優先看 B 級翻新跳色（85折）</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="roomWidthInput">房間可用寬度 (cm)</label>
+                  <input type="number" id="roomWidthInput" name="roomWidth" class="form-input" placeholder="例：150" min="60" max="600" />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="rentalTerm">預計租期 / 需求</label>
+                  <select id="rentalTerm" name="rentalTerm" class="form-input">
+                    <option value="學期租（4 個月）">學期租（4 個月）</option>
+                    <option value="學年租（9 個月）">學年租（9 個月）</option>
+                    <option value="暑期／實習短租（2 個月）">暑期／實習短租（2 個月）</option>
+                    <option value="僅先參觀／退租回收評估">僅先參觀／退租回收評估</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="visitNotes">補充備註（宿舍名稱、樓層電梯、需修復或重組的模組）</label>
+                <textarea id="visitNotes" name="visitNotes" rows="3" class="form-input" placeholder="例：預計 2 月搬入台大附近雅房 4 樓無電梯，想確認 <5 cm 扁平拆解是否好搬上樓，並想看 B 級暖陽黃桌面實品。"></textarea>
+              </div>
+
+              <button type="submit" class="btn btn-dark btn-full btn-lg">
+                送出預約看家具資料 →
+              </button>
+            </form>
+
+            <!-- Instant Booking Confirmation Ticket -->
+            <div class="confirmation-card" id="confirmationCard" hidden>
+              <div class="conf-header">
+                <span class="conf-check">✓</span>
+                <div>
+                  <span class="conf-kicker">預約已建立 · RESERVATION CONFIRMED</span>
+                  <h3>期待在 DormNest 見面！</h3>
+                </div>
+                <span class="conf-ref" id="confRefCode">#DN-2026-0001</span>
+              </div>
+              <div class="conf-body" id="confBodyDetails">
+                <!-- Populated by JS -->
+              </div>
+              <div class="conf-actions">
+                <button type="button" class="btn btn-outline-dark" id="copyBookingBtn">複製預約摘要</button>
+                <button type="button" class="btn btn-ghost-dark" id="downloadBookingBtn">下載預約憑證 (.json)</button>
+                <button type="button" class="btn btn-dark" id="newBookingBtn">填寫另一筆預約</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <svg viewBox="0 0 340 112" width="150" height="49" role="img" aria-label="DormNest Logo">
+          <rect x="2" y="2" width="336" height="108" rx="16" fill="#5E81B4" />
+          <g fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="52" y="22" width="44" height="68" rx="1" />
+            <rect x="58" y="28" width="32" height="58" rx="0.5" />
+            <line x1="69" y1="36" x2="69" y2="48" stroke-width="1.8" />
+            <line x1="78" y1="36" x2="78" y2="48" stroke-width="1.8" />
+            <line x1="66" y1="39.5" x2="81" y2="39.5" stroke-width="1.8" />
+            <line x1="66" y1="44.5" x2="81" y2="44.5" stroke-width="1.8" />
+            <circle cx="83" cy="60" r="2.8" fill="#FFFFFF" stroke="none" />
+            <circle cx="83" cy="60" r="4.5" stroke-width="1.1" stroke-dasharray="1.6 1.6" />
+          </g>
+          <line x1="112" y1="22" x2="112" y2="90" stroke="#FFFFFF" stroke-width="2" stroke-opacity="0.9" />
+          <text x="128" y="61" fill="#FFFFFF" font-family="'Plus Jakarta Sans', 'Noto Sans TC', sans-serif" font-size="31" font-weight="600" letter-spacing="0.5">DormNest</text>
+          <text x="130" y="76" fill="#FFFFFF" fill-opacity="0.86" font-family="'Plus Jakarta Sans', sans-serif" font-size="6.4" font-weight="600" letter-spacing="1.65">MODULAR LIVING THAT MOVES WITH YOU</text>
+        </svg>
+        <p>Shared spaces, lighter moves. Thoughtful modules, circular stays, zero-drama moves.</p>
+      </div>
+      <div class="footer-links">
+        <a href="#story">理念與 A/B/C 分級</a>
+        <a href="#preview-3d">3D 模組家具預覽</a>
+        <a href="#reuse-lab">修復與重組模擬器</a>
+        <a href="#booking">預約看家具／退租回收</a>
+      </div>
+      <div class="footer-meta">
+        <span>300×300 mm 標準模數系統</span>
+        <span>© 2026 DormNest Circular Modular Living</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toastNotification" role="status" aria-live="polite"></div>
+
+  <!-- Three.js & OrbitControls (classic UMD build works reliably over both http:// and file://) -->
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+  <script src="furniture-3d.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
